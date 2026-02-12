@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UsageGuide": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UsageGuide",
+      "type": "object",
+      "description": "Represents a usage guide for the TAX5 application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UsageGuide entry."
+        },
+        "stepNumber": {
+          "type": "number",
+          "description": "The step number in the usage guide sequence."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title for the accordion trigger."
+        },
+        "instructionText": {
+          "type": "string",
+          "description": "Textual instruction for a specific step in the guide."
+        }
+      },
+      "required": [
+        "id",
+        "stepNumber",
+        "title",
+        "instructionText"
+      ]
+    },
+    "ShareInformation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ShareInformation",
+      "type": "object",
+      "description": "Represents information related to sharing the TAX5 application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ShareInformation entry."
+        },
+        "qrCodeData": {
+          "type": "string",
+          "description": "Data for generating the QR code linked to the PWA URL.",
+          "format": "uri"
+        },
+        "shareUrl": {
+          "type": "string",
+          "description": "The URL of the PWA for sharing.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "qrCodeData",
+        "shareUrl"
+      ]
+    },
+    "AppConfiguration": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AppConfiguration",
+      "type": "object",
+      "description": "Represents the configuration settings for the TAX5 application, including phone number and WhatsApp number.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AppConfiguration."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number to use for the call button."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "description": "The WhatsApp number to use for the chat button."
+        },
+        "whatsappMessage": {
+          "type": "string",
+          "description": "The pre-filled WhatsApp message."
+        },
+        "appName": {
+          "type": "string",
+          "description": "The name of the application."
+        },
+        "appSlogan": {
+          "type": "string",
+          "description": "The slogan of the application."
+        },
+        "mainDescription": {
+          "type": "string",
+          "description": "Main description on the home page."
+        },
+        "disclaimer": {
+          "type": "string",
+          "description": "Disclaimer text below the description."
+        },
+        "shareMessage": {
+          "type": "string",
+          "description": "Default text for sharing the app."
+        },
+        "prizeMessage": {
+          "type": "string",
+          "description": "Message to show when a user wins a game."
+        }
+      },
+      "required": [
+        "id",
+        "phoneNumber",
+        "whatsappNumber",
+        "whatsappMessage"
+      ]
+    }
+  },
+  "auth": {
+    "providers": []
+  },
+  "firestore": {
+    "/appConfiguration/{configId}": {
+      "schema": {
+        "$ref": "#/entities/AppConfiguration"
+      },
+      "description": "Stores general configuration for the application."
+    },
+    "/usageGuide/{guideId}": {
+      "schema": {
+        "$ref": "#/entities/UsageGuide"
+      },
+      "description": "Stores the steps for the usage guide."
+    },
+    "/shareInformation/{shareId}": {
+      "schema": {
+        "$ref": "#/entities/ShareInformation"
+      },
+      "description": "Stores information for sharing the app."
+    }
+  }
+}
